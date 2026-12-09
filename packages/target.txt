@@ -31,8 +31,8 @@ libblkid1 2.41.5-0+deb13u1
 libbpf1 1:1.5.0-3
 libbsd0 0.12.2-2
 libbz2-1.0 1.0.8-6
-libc-bin 2.41-12+deb13u5
-libc6 2.41-12+deb13u5
+libc-bin 2.41-12+deb13u6
+libc6 2.41-12+deb13u6
 libcap-ng0 0.8.5-4+b1
 libcap2 1:2.75-10+deb13u1+b3
 libcap2-bin 1:2.75-10+deb13u1+b3
@@ -154,8 +154,8 @@ libblkid1 2.41.5-0+deb13u1
 libbpf1 1:1.5.0-3
 libbsd0 0.12.2-2
 libbz2-1.0 1.0.8-6
-libc-bin 2.41-12+deb13u5
-libc6 2.41-12+deb13u5
+libc-bin 2.41-12+deb13u6
+libc6 2.41-12+deb13u6
 libcap-ng0 0.8.5-4+b1
 libcap2 1:2.75-10+deb13u1+b3
 libcap2-bin 1:2.75-10+deb13u1+b3
