@@ -9,7 +9,7 @@ from the merged pull requests by Release Drafter, grouped into **Features**, **B
 release. Dependency updates that change the image are releases too. See [RELEASING.md](RELEASING.md).
 
 Versioning follows [Semantic Versioning](https://semver.org). The next version is derived from PR labels:
-`breaking`/`major` -> **major**, `feature`/`enhancement` -> **minor**, otherwise **patch**. Add the
+`breaking` -> **major**, `feature`/`enhancement` -> **minor**, otherwise **patch**. Add the
 `skip-changelog` label to omit a PR from the notes.
 
 This file is an entry point and process description; it is intentionally not edited by hand per change.

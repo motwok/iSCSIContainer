@@ -288,7 +288,7 @@ jobs:
       - name: Draft release
         id: drafter
         if: steps.changed.outputs.release == 'true'
-        uses: release-drafter/release-drafter@v7
+        uses: release-drafter/release-drafter@v8
         with:
           config-name: release-drafter.yml
           publish: false
@@ -388,7 +388,7 @@ jobs:
           docker buildx imagetools create -t "$TARGET_REPO:latest" "$TARGET_REPO:$V"
           docker buildx imagetools create -t "$MODULE_REPO:latest" "$MODULE_REPO:$V"
       - name: Publish release
-        uses: release-drafter/release-drafter@v7
+        uses: release-drafter/release-drafter@v8
         with:
           config-name: release-drafter.yml
           version: ${{ needs.release.outputs.version }}

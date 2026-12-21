@@ -45,7 +45,7 @@ The next version follows from the labels of the merged pull requests:
 
 | Labels | Version step |
 |---|---|
-| `breaking`, `major` | major |
+| `breaking` | major |
 | `feature`, `enhancement` | minor |
 | anything else (`fix`, `docs`, `chore`, `dependencies`, no label) | patch |
 
