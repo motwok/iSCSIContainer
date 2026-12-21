@@ -2,8 +2,8 @@ name: Release Drafter
 
 on:
   # On master the notes are written by the release job in build.yml, only when there is a release.
-  # pull_request_target: fork PRs get a read-only token on pull_request; no PR code is checked out
-  pull_request_target:
+  # Not pull_request_target: GitHub blocks it by default in public repositories since 2026-12-02.
+  pull_request:
     types:
       - opened
       - reopened
@@ -15,7 +15,9 @@ permissions:
 
 jobs:
   autolabel:
-    if: github.event_name == 'pull_request_target'
+    # PRs from forks and Dependabot get a read-only token. Dependabot sets its label itself, fork PRs
+    # are labeled by hand.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]'
     permissions:
       contents: read
       pull-requests: write

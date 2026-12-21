@@ -47,7 +47,8 @@ jobs:
               --title "chore(deps): update image packages" --body "Installed package versions changed." \
               --label dependencies
           # Pull request runs of github-actions[bot] wait for approval, and dispatched runs do not
-          # count as required checks, so the run is approved here.
+          # count as required checks, so the runs are approved here: Build, which is required, and
+          # Release Drafter.
           # The merge job (dependabot-automerge.yml) merges it once green.
           sha=$(git rev-parse HEAD)
           ids=
@@ -60,6 +61,11 @@ jobs:
             sleep 10
           done
           [ -n "$ids" ] || { echo "::error::no pull request run waiting for approval"; exit 1; }
+          # The run of Release Drafter is created at about the same time.
+          sleep 10
+          ids=$(gh api "repos/${{ github.repository }}/actions/runs?per_page=50" \
+            --jq ".workflow_runs[] | select(.head_sha == \"$sha\" and .event == \"pull_request\"
+              and .conclusion == \"action_required\") | .id")
           for id in $ids; do
             gh api -X POST "repos/${{ github.repository }}/actions/runs/$id/approve"
           done
