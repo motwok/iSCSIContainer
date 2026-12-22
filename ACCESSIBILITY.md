@@ -13,7 +13,7 @@ command line and the container log.
 ## Known limitations
 
 - **Diagrams:** the documentation contains Mermaid diagrams, which screen readers may not read in a useful
-  way. If the text around a diagram does not say the same, please report it.
+  way. The text around each diagram says the same; if something is missing there, please report it.
 - **Language:** messages and documentation are in English only.
 
 ## Reporting a barrier
@@ -39,8 +39,10 @@ Tested on 2026-12-22 with the screen reader NVDA 2026.3.3 on Windows 11, using t
 sends to a braille display:
 
 - `iscsictl --help` in a console window: read out completely.
+- Password prompts of `iscsictl chap set` in Windows Terminal: prompts and messages are read out, the
+  password is not.
 
-The password prompts were not tested. No other screen reader and no physical braille display has been
+No other screen reader and no physical braille display has been
 tested, and no conformance with a standard such as WCAG is claimed. Reports about what works and what does
 not are welcome.
 
