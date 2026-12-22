@@ -29,6 +29,8 @@ flowchart LR
   end
 ```
 
+- The initiator talks directly to LIO in the kernel, not to a process in the container. LIO reads and
+  writes the LUN files or block devices.
 - LIO is part of the host kernel. The container loads the target modules, builds the configuration in
   the kernel from the YAML on start, and clears it on stop. Nothing is saved.
 - The YAML is the only source of the configuration. To change it, edit the YAML and restart the

@@ -39,6 +39,9 @@ flowchart LR
   R --> P[deployments pull :latest]
 ```
 
+If the build or a test fails, there is no release, `:latest` stays unchanged and GitHub notifies the
+maintainer.
+
 ## Version numbers
 
 The next version follows from the labels of the merged pull requests:
